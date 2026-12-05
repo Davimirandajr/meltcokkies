@@ -9,61 +9,151 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#E2B675;--bg:#21110E;--card:#2B1815;--deep:#1A0D0B}
+:root{
+  --gold:#E2B675;
+  --choco-dark:#140907;
+  --choco-bg:#1D0D0A;
+  --choco-card:#2A140F;
+  --p:0;
+}
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EBE1;overflow-x:hidden}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(120, 52, 24, 0.26), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(75, 34, 20, 0.22), transparent 50%),
+    var(--choco-bg);
+  color:#F7EBE1;
+  overflow-x:hidden;
+}
 .serif{font-family:'Playfair Display',serif}
 .text-gold{color:var(--gold)}.bg-gold{background:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
+/* CALDA DE CHOCOLATE ORGÂNICA NO HEADER (SEM APARÊNCIA REDONDA) */
+.header-drip{
+  position:absolute;
+  left:0;right:0;bottom:-5px;
+  height:5px;
+  background:linear-gradient(90deg,#1F0D09 0%,#4E2314 22%,#2A120C 48%,#582716 74%,#1F0D09 100%);
+  pointer-events:none;
+  z-index:2;
+}
+.header-melt{
+  position:absolute;
+  top:100%;
+  min-height:3px;
+  height:calc(3px + var(--p) * var(--h, 22px));
+  background:linear-gradient(180deg,#542515 0%,#33150B 70%,#1E0C08 100%);
+  clip-path:polygon(
+    0% 0%,
+    100% 0%,
+    92% 45%,
+    76% 88%,
+    55% 100%,
+    32% 84%,
+    12% 42%
+  );
+  pointer-events:none;
+  z-index:1;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
+  transition:height .14s ease-out;
+}
+
 /* HERO: a rolagem controla tudo pela variável --p (0 a 1) */
-.run{height:320vh;--p:0}
-.run.f .barra,.run.f .dr,.run.f .glow{display:none}
+.run{height:320vh}
+.run.f .barra,.run.f .dr{display:none}
 .run.f .foto{transform:none;width:min(96vw,1040px)}
-.run.f .foto canvas,.run.f .foto img{
+.run.f .foto canvas{
   border-radius:0;
   box-shadow:none;
   mix-blend-mode:lighten;
-  -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.55) 72%,transparent 98%);
-  mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.55) 72%,transparent 98%)
+  -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.58) 72%,transparent 98%);
+  mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.58) 72%,transparent 98%);
 }
 .stick{
   position:sticky;top:0;height:100vh;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding-top:5.5rem;padding-bottom:4.5rem;
-  background:radial-gradient(ellipse 75% 65% at 50% 58%,#2c1612 0%,#21110E 72%)
+  background:radial-gradient(ellipse 75% 65% at 50% 58%,#3E1B10 0%,#220F0B 52%,var(--choco-bg) 82%);
 }
 .titulos{position:relative;height:clamp(4rem,12vh,7.5rem);width:100%;text-align:center;z-index:3}
-.titulos h1{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 1rem;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1;text-shadow:0 4px 28px rgba(0,0,0,.65)}
+.titulos h1{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 1rem;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1;text-shadow:0 6px 32px rgba(0,0,0,.78)}
 .t1{opacity:calc(1 - var(--p)*2.4)}
 .t2{opacity:calc((var(--p) - .4)*3);color:var(--gold)}
 .foto{position:relative;width:min(92vw,760px);margin-top:.75rem;transform:translateY(calc(var(--p)*-2vh)) scale(calc(.9 + var(--p)*.18))}
-.foto img,.foto canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
-.glow{position:absolute;inset:-18%;z-index:-1;background:radial-gradient(circle,rgba(226,182,117,.28),transparent 65%);opacity:calc(.2 + var(--p)*.7)}
+.foto canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
+.glow{
+  position:absolute;inset:-22%;z-index:-1;
+  background:radial-gradient(circle,rgba(146,64,28,.45),rgba(226,182,117,.18) 45%,transparent 72%);
+  opacity:calc(.35 + var(--p)*.65);
+  pointer-events:none;
+}
 .barra{position:absolute;top:5rem;left:0;right:0;height:10px;background:#3A1A0E;z-index:2}
 .dr{position:absolute;top:5rem;width:22px;background:linear-gradient(90deg,#2C150E,#4A2618 50%,#2C150E);border-radius:0 0 999px 999px;height:calc(var(--p)*var(--h));z-index:2}
-.dica{margin-top:1rem;font-size:.85rem;color:#D1C2B7;opacity:calc(1 - var(--p)*6);animation:bob 1.6s ease-in-out infinite}
+.dica{margin-top:1rem;font-size:.85rem;color:#DFC8B6;opacity:calc(1 - var(--p)*6);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(7px)}}
 .cta{position:absolute;bottom:2rem;z-index:4;opacity:calc((var(--p) - .75)*4)}
 
-/* faixa */
-.faixa{background:var(--gold);color:var(--bg);overflow:hidden;white-space:nowrap;font-weight:700}
-.faixa div{display:inline-block;padding:.8rem 0;animation:mq 32s linear infinite}
-.faixa span{margin:0 1.5rem}
+/* faixa chocolatuda discreta (sem bloco amarelo forte) */
+.faixa{
+  background:linear-gradient(90deg,#180B08 0%,#26120D 50%,#180B08 100%);
+  color:#E2B675;
+  border-top:1px solid rgba(226,182,117,.16);
+  border-bottom:1px solid rgba(226,182,117,.16);
+  overflow:hidden;
+  white-space:nowrap;
+  font-weight:600;
+  font-size:.88rem;
+  letter-spacing:.03em;
+}
+.faixa div{display:inline-block;padding:.7rem 0;animation:mq 34s linear infinite}
+.faixa span{margin:0 1.4rem;opacity:.85}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* cards */
-.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:1.2rem;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:hover{transform:translateY(-5px);border-color:rgba(226,182,117,.4);box-shadow:0 24px 50px -28px var(--gold)}
-.ph{height:14rem;border-radius:.9rem;overflow:hidden;margin-bottom:1.1rem;background:radial-gradient(circle at 50% 40%,#3a2019,#170a08)}
+/* cards chocolatudos */
+.card{
+  background:linear-gradient(180deg,#2F1610 0%,#220F0B 100%);
+  border:1px solid rgba(226,182,117,.16);
+  border-radius:1.35rem;
+  padding:1.5rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(226,182,117,.52);
+  box-shadow:0 24px 55px -24px rgba(130,54,22,.65);
+}
+.ph{
+  height:14.5rem;
+  border-radius:1rem;
+  overflow:hidden;
+  margin-bottom:1.15rem;
+  background:radial-gradient(circle at 50% 42%,#572715 0%,#240F0A 68%,#130806 100%);
+  border:1px solid rgba(226,182,117,.1);
+}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .ph img{transform:scale(1.07)}
-.btn{width:100%;padding:.85rem;border-radius:.85rem;font-weight:700;font-size:.92rem;color:var(--gold);background:var(--bg);border:1.5px solid rgba(226,182,117,.3);transition:.25s;cursor:pointer}
-.btn:hover{background:var(--gold);color:var(--bg)}
+.btn{
+  width:100%;
+  padding:.9rem;
+  border-radius:.9rem;
+  font-weight:700;
+  font-size:.92rem;
+  color:var(--gold);
+  background:#160907;
+  border:1.5px solid rgba(226,182,117,.35);
+  transition:.25s;
+  cursor:pointer;
+}
+.btn:hover{background:var(--gold);color:#190B08}
 .btn:active{transform:scale(.97)}
 .sb{width:2.3rem;height:2.3rem;border-radius:.7rem;font-size:1.2rem;font-weight:700;cursor:pointer;transition:.15s}
-.mini{background:rgba(226,182,117,.14);color:var(--gold)}
-.mini:hover{background:var(--gold);color:var(--bg)}
+.mini{background:rgba(226,182,117,.16);color:var(--gold)}
+.mini:hover{background:var(--gold);color:#190B08}
 .pop{animation:pop .35s}
 @keyframes pop{40%{transform:scale(1.12)}}
 
@@ -78,12 +168,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
 }
 </style>
 </head>
-<body class="antialiased selection:bg-[#E2B675] selection:text-[#21110E]">
+<body class="antialiased selection:bg-[#E2B675] selection:text-[#190B08]">
 
-<header class="fixed top-0 inset-x-0 z-50 bg-[#21110E]/90 backdrop-blur-md border-b border-[#E2B675]/10">
- <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+<header class="fixed top-0 inset-x-0 z-50 bg-[#1B0B08]/95 backdrop-blur-md border-b border-[#E2B675]/15 shadow-lg">
+ <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between relative">
   <a href="#inicio" class="flex items-center gap-3">
-   <img src="cokkies/logo.png" alt="Logo Melt Cookies" class="h-12 w-12 object-contain rounded-full shadow-md border border-[#E2B675]/20" onerror="this.style.display='none'">
+   <img src="cokkies/logo.png" alt="Logo Melt Cookies" class="h-12 w-12 object-contain rounded-full shadow-md border border-[#E2B675]/30" onerror="this.style.display='none'">
    <span class="serif text-2xl font-bold tracking-wide text-gold leading-none">Melt<span class="block text-white font-sans text-xs tracking-widest mt-1">COOKIES</span></span>
   </a>
   <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
@@ -91,8 +181,15 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
    <a href="#menu" class="hover:text-gold transition">Cardápio</a>
    <a href="#segredo" class="hover:text-gold transition">O Segredo</a>
   </nav>
-  <a href="#menu" class="bg-gold hover:bg-[#d4a563] text-[#21110E] font-bold px-5 py-2.5 rounded-full text-sm transition hover:scale-105 shadow-md">Ver Cardápio</a>
+  <a href="#menu" class="bg-gold hover:bg-[#d4a563] text-[#190B08] font-bold px-5 py-2.5 rounded-full text-sm transition hover:scale-105 shadow-md">Ver Cardápio</a>
  </div>
+ <div class="header-drip" aria-hidden="true"></div>
+ <i class="header-melt" style="left:7%;width:28px;--h:20px" aria-hidden="true"></i>
+ <i class="header-melt" style="left:22%;width:36px;--h:30px" aria-hidden="true"></i>
+ <i class="header-melt" style="left:39%;width:24px;--h:16px" aria-hidden="true"></i>
+ <i class="header-melt" style="left:56%;width:34px;--h:26px" aria-hidden="true"></i>
+ <i class="header-melt" style="left:73%;width:26px;--h:22px" aria-hidden="true"></i>
+ <i class="header-melt" style="left:88%;width:32px;--h:28px" aria-hidden="true"></i>
 </header>
 
 <!-- HERO -->
@@ -109,19 +206,19 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
    <canvas id="tela"></canvas>
   </div>
   <p id="dica-scroll" class="dica">Role para derreter ↓</p>
-  <a href="#menu" class="cta bg-gold text-[#21110E] font-bold px-8 py-4 rounded-full shadow-2xl">Fazer pedido agora</a>
+  <a href="#menu" class="cta bg-gold text-[#190B08] font-bold px-8 py-4 rounded-full shadow-2xl">Fazer pedido agora</a>
  </div>
 </section>
 
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
 <!-- CARDÁPIO -->
-<section id="menu" class="py-24 bg-[#1A0D0B]">
+<section id="menu" class="py-24 bg-[#140907]">
  <div class="max-w-5xl mx-auto px-4">
   <div class="text-center max-w-xl mx-auto mb-14 space-y-3">
    <h2 class="serif text-3xl sm:text-5xl font-bold">Nosso Cardápio</h2>
-   <div class="w-12 h-1 bg-gold mx-auto rounded-full"></div>
-   <p class="text-[#A8988D]">Escolha seus favoritos e monte o seu pedido.</p>
+   <div class="w-14 h-1 bg-gold mx-auto rounded-full"></div>
+   <p class="text-[#C7B09E]">Escolha seus favoritos e monte o seu pedido.</p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
@@ -133,7 +230,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
       <h3 class="serif text-xl font-bold">BIGMELT (100g)</h3>
       <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 18,00</span>
      </div>
-     <p class="text-[#A8988D] text-sm leading-relaxed mb-6">Big Melt Tradicional, Melt Choc, Red Velvet, Melt Gotas Chocwhite, Crinkle Red e Crinkle Cookie.</p>
+     <p class="text-[#C7B09E] text-sm leading-relaxed mb-6">Big Melt Tradicional, Melt Choc, Red Velvet, Melt Gotas Chocwhite, Crinkle Red e Crinkle Cookie.</p>
     </div>
     <button class="btn" onclick="abrir('bigmelt')">Escolher sabores <span id="badge-bigmelt" class="font-normal opacity-80"></span></button>
    </article>
@@ -146,7 +243,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
       <h3 class="serif text-xl font-bold">MELTS VIP'S</h3>
       <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 18,00</span>
      </div>
-     <p class="text-[#A8988D] text-sm leading-relaxed mb-6">Sabores especiais: Kindermelt, Marshmallow Melt e Caramelt com recheios irresistíveis.</p>
+     <p class="text-[#C7B09E] text-sm leading-relaxed mb-6">Sabores especiais: Kindermelt, Marshmallow Melt e Caramelt com recheios irresistíveis.</p>
     </div>
     <button class="btn" onclick="abrir('vip')">Sabores especiais <span id="badge-vip" class="font-normal opacity-80"></span></button>
    </article>
@@ -158,42 +255,42 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#F7EB
 <section id="segredo" class="py-24 max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
  <div class="space-y-6">
   <h2 class="serif text-3xl sm:text-4xl font-bold leading-tight">Por que eles são tão irresistíveis?</h2>
-  <div class="w-12 h-1 bg-gold rounded-full"></div>
-  <p class="text-[#D1C2B7] leading-relaxed font-light max-w-prose">Não usamos conservantes nem misturas prontas. Cada unidade da Melt Cookies é pesada e moldada à mão, garantindo o autêntico efeito <span class="text-gold font-medium">melt</span> ao ser aquecido.</p>
+  <div class="w-14 h-1 bg-gold rounded-full"></div>
+  <p class="text-[#E6D3C3] leading-relaxed font-light max-w-prose">Não usamos conservantes nem misturas prontas. Cada unidade da Melt Cookies é pesada e moldada à mão, garantindo o autêntico efeito <span class="text-gold font-medium">melt</span> ao ser aquecido.</p>
  </div>
- <div class="bg-[#2B1815] p-8 rounded-2xl border border-white/5 text-center space-y-3">
+ <div class="bg-gradient-to-br from-[#331710] to-[#200E0A] p-8 rounded-2xl border border-[#E2B675]/15 text-center space-y-3 shadow-xl">
   <p class="text-gold font-bold text-sm">Dica de mestre</p>
   <h3 class="serif text-xl text-white">Como comer em casa</h3>
-  <p class="text-sm text-[#D1C2B7] font-light max-w-sm mx-auto">Coloque o seu Melt Cookie no micro-ondas por apenas 15 segundos antes de consumir. O recheio voltará a derreter perfeitamente!</p>
+  <p class="text-sm text-[#E6D3C3] font-light max-w-sm mx-auto">Coloque o seu Melt Cookie no micro-ondas por apenas 15 segundos antes de consumir. O recheio voltará a derreter perfeitamente!</p>
  </div>
 </section>
 
-<footer class="bg-[#1A0D0B] border-t border-[#E2B675]/10 pt-16 pb-28 text-center text-sm text-[#A8988D]">
+<footer class="bg-[#140907] border-t border-[#E2B675]/15 pt-16 pb-28 text-center text-sm text-[#C7B09E]">
  <div class="max-w-6xl mx-auto px-4 space-y-6">
   <div class="serif text-2xl font-bold text-gold">Melt Cookies</div>
-  <p class="max-w-md mx-auto text-xs text-[#D1C2B7]">Encomende de forma simples. Escolha seus cookies e envie o pedido direto para o nosso WhatsApp.</p>
-  <div class="pt-8 border-t border-white/5 text-xs text-white/40">&copy; 2026 Melt Cookies. Todos os direitos reservados.</div>
+  <p class="max-w-md mx-auto text-xs text-[#E6D3C3]">Encomende de forma simples. Escolha seus cookies e envie o pedido direto para o nosso WhatsApp.</p>
+  <div class="pt-8 border-t border-white/10 text-xs text-white/45">&copy; 2026 Melt Cookies. Todos os direitos reservados.</div>
  </div>
 </footer>
 
 <!-- SELETOR DE SABORES -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/70 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)fechar()">
- <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#2B1815] rounded-t-3xl sm:rounded-3xl border border-[#E2B675]/20 p-6">
+<div id="modal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/75 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)fechar()">
+ <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#2E1610] to-[#200E0A] rounded-t-3xl sm:rounded-3xl border border-[#E2B675]/25 p-6 shadow-2xl">
   <div class="flex items-start justify-between gap-4 mb-1">
    <h3 id="mt" class="serif text-2xl font-bold">Escolha seus sabores</h3>
-   <button onclick="fechar()" class="text-2xl leading-none text-[#A8988D] hover:text-white" aria-label="Fechar">×</button>
+   <button onclick="fechar()" class="text-2xl leading-none text-[#C7B09E] hover:text-white" aria-label="Fechar">×</button>
   </div>
-  <p id="msub" class="text-sm text-[#A8988D] mb-4">BIGMELT (100g) · R$ 18,00 cada</p>
+  <p id="msub" class="text-sm text-[#C7B09E] mb-4">BIGMELT (100g) · R$ 18,00 cada</p>
   <div id="lista"></div>
-  <button onclick="fechar()" class="w-full mt-6 bg-gold text-[#21110E] font-bold py-3.5 rounded-xl hover:bg-[#d4a563] transition">Concluir</button>
+  <button onclick="fechar()" class="w-full mt-6 bg-gold text-[#190B08] font-bold py-3.5 rounded-xl hover:bg-[#d4a563] transition">Concluir</button>
  </div>
 </div>
 
 <!-- CARRINHO -->
-<div id="cart" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-50 bg-[#E2B675] text-[#21110E] p-4 rounded-2xl shadow-2xl flex items-center justify-between gap-4">
+<div id="cart" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-50 bg-[#E2B675] text-[#190B08] p-4 rounded-2xl shadow-2xl flex items-center justify-between gap-4">
  <div class="flex items-center gap-3"><span class="text-2xl">🛒</span>
   <div><p class="font-bold text-sm leading-tight"><span id="n">0</span> itens</p><p class="text-xs font-semibold opacity-80">Total: R$ <span id="tot">0,00</span></p></div></div>
- <button onclick="zap()" class="bg-[#21110E] text-white font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-black transition">Pedir no WhatsApp</button>
+ <button onclick="zap()" class="bg-[#190B08] text-white font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-black transition">Pedir no WhatsApp</button>
 </div>
 
 <script>
@@ -221,7 +318,6 @@ const EXTENSOES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 /* ===== CARRINHO ===== */
 const fmt = v => v.toFixed(2).replace('.', ',');
 const cart = {};
-let modoModal = 'bigmelt';
 
 function mudar(key, nome, preco, d){
  const it = cart[key] || (cart[key] = {nome, preco, qtd:0});
@@ -270,10 +366,10 @@ function renderLista(apenasVip){
   const prefixo = apenasVip ? "MELTS VIP'S" : "BIGMELT (100g)";
   const nome = `${prefixo} - ${s.nome}`;
   const qtdAtual = cart['sabor-'+s.id]?.qtd || 0;
-  h += `<div class="flex items-center justify-between gap-3 py-3 border-b border-white/5">
+  h += `<div class="flex items-center justify-between gap-3 py-3 border-b border-white/10">
    <div class="flex items-center gap-3">
-    <div class="relative grid place-items-center w-16 h-16 shrink-0 rounded-xl bg-[#1A0D0B] border border-white/5 overflow-hidden text-xl">🍪<img src="${PASTA_SABORES}/${s.img}" alt="${s.nome}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>
-    <div><p class="font-semibold">${s.nome}</p>${s.desc ? `<p class="text-xs text-[#A8988D] mt-0.5">${s.desc}</p>` : ''}</div>
+    <div class="relative grid place-items-center w-16 h-16 shrink-0 rounded-xl bg-[#140907] border border-[#E2B675]/15 overflow-hidden text-xl">🍪<img src="${PASTA_SABORES}/${s.img}" alt="${s.nome}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>
+    <div><p class="font-semibold">${s.nome}</p>${s.desc ? `<p class="text-xs text-[#C7B09E] mt-0.5">${s.desc}</p>` : ''}</div>
    </div>
    <div class="flex items-center gap-3 shrink-0">
     <button class="sb mini" onclick="mudar('sabor-${s.id}','${nome}',${PRECO_BIG},-1)" aria-label="Remover ${s.nome}">−</button>
@@ -286,7 +382,6 @@ function renderLista(apenasVip){
 
 const modal = document.getElementById('modal');
 function abrir(tipo = 'bigmelt'){
- modoModal = tipo;
  const ehVip = tipo === 'vip';
  document.getElementById('mt').textContent = ehVip ? "MELTS VIP'S · Sabores Especiais" : "BIGMELT · Escolha seus sabores";
  document.getElementById('msub').textContent = ehVip ? "Sabores especiais da casa · R$ 18,00 cada" : "BIGMELT (100g) · R$ 18,00 cada";
@@ -296,11 +391,11 @@ function abrir(tipo = 'bigmelt'){
 function fechar(){ modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
 addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
-/* ===== HERO: animação por rolagem com frames f001..f096 ===== */
+/* ===== HERO + CALDA NO HEADER ===== */
 (function(){
  const faixaEl = document.getElementById('faixa');
  if (faixaEl) {
-  faixaEl.innerHTML = 'Crocante por fora<span>🍪</span>Melt por dentro<span>🍫</span>'.repeat(8);
+  faixaEl.innerHTML = 'Crocante por fora<span>·</span>Melt por dentro<span>·</span>'.repeat(10);
  }
 
  const run = document.querySelector('[data-run]');
@@ -311,6 +406,7 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
  if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
   run.style.setProperty('--p', '.85');
+  document.documentElement.style.setProperty('--p', '.85');
   return;
  }
 
@@ -385,8 +481,12 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
  function atualizarAlvo() {
   const b = run.getBoundingClientRect();
-  const total = Math.max(1, b.height - window.innerHeight);
+  const total = Math.max(1, b.height - innerHeight);
   alvo = Math.min(1, Math.max(0, -b.top / total));
+
+  const maxDocScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const pageP = Math.min(1, Math.max(0, window.scrollY / maxDocScroll));
+  document.documentElement.style.setProperty('--p', pageP.toFixed(4));
  }
 
  function loop() {
