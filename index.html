@@ -2,8 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Melt Cookies | Crocante por fora. Melt por dentro.</title>
+<meta name="description" content="Cookies artesanais com recheio que derrete. Escolha seus sabores e peça direto pelo WhatsApp.">
+<meta name="theme-color" content="#1B0C09">
+<meta property="og:title" content="Melt Cookies | Crocante por fora. Melt por dentro.">
+<meta property="og:description" content="Cookies artesanais com recheio que derrete. Peça pelo WhatsApp.">
+<meta property="og:image" content="https://meltcookies.netlify.app/cokkies/bigmelt.png">
+<link rel="icon" href="cokkies/logo.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +22,7 @@
   --choco-card:#2A140F;
   --p:0;
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{
   font-family:'Plus Jakarta Sans',sans-serif;
   background:
@@ -32,39 +38,30 @@ body{
 
 /* CALDA DE CHOCOLATE ORGÂNICA NO HEADER */
 .header-drip{
-  position:absolute;
-  left:0;right:0;bottom:-5px;
-  height:5px;
+  position:absolute;left:0;right:0;bottom:-5px;height:5px;
   background:linear-gradient(90deg,#1F0D09 0%,#4E2314 22%,#2A120C 48%,#582716 74%,#1F0D09 100%);
-  pointer-events:none;
-  z-index:2;
+  pointer-events:none;z-index:2;
 }
 .header-melt{
-  position:absolute;
-  top:100%;
-  min-height:3px;
+  position:absolute;top:100%;min-height:3px;
   height:calc(3px + var(--p) * var(--h, 22px));
   background:linear-gradient(180deg,#542515 0%,#33150B 70%,#1E0C08 100%);
   clip-path:polygon(0% 0%,100% 0%,92% 45%,76% 88%,55% 100%,32% 84%,12% 42%);
-  pointer-events:none;
-  z-index:1;
+  pointer-events:none;z-index:1;
   filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
   transition:height .14s ease-out;
 }
 
 /* HERO: a rolagem controla tudo pela variável --p (0 a 1) */
 .run{height:350vh;position:relative;z-index:10}
-.run.f .barra,.run.f .dr{display:none}
 .run.f .foto{transform:none;width:min(96vw,1060px)}
 .run.f .foto canvas{
-  border-radius:0;
-  box-shadow:none;
-  mix-blend-mode:lighten;
+  border-radius:0;box-shadow:none;mix-blend-mode:lighten;
   -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 46%,rgba(0,0,0,.6) 74%,transparent 99%);
   mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 46%,rgba(0,0,0,.6) 74%,transparent 99%);
 }
 .stick{
-  position:sticky;top:0;height:100vh;overflow:hidden;
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding-top:5.5rem;padding-bottom:4.5rem;
   background:radial-gradient(ellipse 78% 68% at 50% 58%,#421C10 0%,#230F0B 52%,var(--choco-bg) 84%);
@@ -73,134 +70,73 @@ body{
 .titulos h1{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 1rem;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1;text-shadow:0 6px 32px rgba(0,0,0,.82)}
 .t1{opacity:calc(1 - var(--p)*2.4)}
 .t2{opacity:calc((var(--p) - .4)*3);color:var(--gold)}
-.foto{position:relative;width:min(92vw,780px);margin-top:.75rem;transform:translateY(calc(var(--p)*-2vh)) scale(calc(.9 + var(--p)*.18))}
+.foto{position:relative;width:min(92vw,780px);margin-top:.75rem}
 .foto canvas{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}
 .choco-overlay{
-  position:fixed;
-  inset:0;
-  z-index:25;
-  pointer-events:none;
+  position:fixed;inset:0;z-index:25;pointer-events:none;
   background:url('chocolate_gotas.png') center/cover no-repeat;
-  opacity:calc(max(0, min(1, (var(--p) - 0.65) * 2.2)));
-  mix-blend-mode:multiply;
-  transition:opacity .12s linear;
+  opacity:0;mix-blend-mode:multiply;transition:opacity .12s linear;
 }
 .glow{
   position:absolute;inset:-22%;z-index:-1;
   background:radial-gradient(circle,rgba(156,66,26,.48),rgba(226,182,117,.18) 45%,transparent 72%);
-  opacity:calc(.35 + var(--p)*.65);
-  pointer-events:none;
+  opacity:calc(.35 + var(--p)*.65);pointer-events:none;
 }
-.barra{position:absolute;top:5rem;left:0;right:0;height:10px;background:#3A1A0E;z-index:2}
-.dr{position:absolute;top:5rem;width:22px;background:linear-gradient(90deg,#2C150E,#4A2618 50%,#2C150E);border-radius:0 0 999px 999px;height:calc(var(--p)*var(--h));z-index:2}
 .dica{margin-top:1rem;font-size:.85rem;color:#DFC8B6;opacity:calc(1 - var(--p)*6);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(7px)}}
-.cta{position:absolute;bottom:2rem;z-index:4;opacity:calc((var(--p) - .75)*4)}
+.cta{position:absolute;bottom:2rem;z-index:4;opacity:calc((var(--p) - .75)*4);pointer-events:none}
+.run.fim .cta{pointer-events:auto}
 
 /* faixa chocolatuda discreta */
 .faixa{
-  position:relative;
-  z-index:30;
+  position:relative;z-index:30;
   background:linear-gradient(90deg,#180B08 0%,#29130D 50%,#180B08 100%);
-  color:#E2B675;
-  border-top:1px solid rgba(226,182,117,.18);
-  border-bottom:1px solid rgba(226,182,117,.18);
-  overflow:hidden;
-  white-space:nowrap;
-  font-weight:600;
-  font-size:.88rem;
-  letter-spacing:.03em;
+  color:#E2B675;border-top:1px solid rgba(226,182,117,.18);border-bottom:1px solid rgba(226,182,117,.18);
+  overflow:hidden;white-space:nowrap;font-weight:600;font-size:.88rem;letter-spacing:.03em;
 }
 .faixa div{display:inline-block;padding:.7rem 0;animation:mq 34s linear infinite}
 .faixa span{margin:0 1.4rem;opacity:.85}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* MENU APARECE POR CIMA DO CHOCOLATE APÓS O COOKIE ABRIR POR COMPLETO */
+/* MENU APARECE QUANDO O COOKIE ABRE POR COMPLETO */
 #menu{
-  position:relative;
-  z-index:35;
-  margin-top:-12vh;
-  padding-top:6rem;
-  padding-bottom:6rem;
+  position:relative;z-index:35;padding-top:6rem;padding-bottom:6rem;
   background:
     radial-gradient(circle at 50% 0%, rgba(110, 42, 16, 0.45), transparent 55%),
     linear-gradient(180deg, rgba(24, 10, 7, 0.96) 0%, #140806 100%);
   border-top:1px solid rgba(226,182,117,.24);
   box-shadow:0 -24px 70px rgba(0,0,0,.9);
-  opacity:0;
-  transform:translateY(64px) scale(.98);
-  pointer-events:none;
+  opacity:0;transform:translateY(64px) scale(.98);pointer-events:none;
   transition:opacity .65s cubic-bezier(.2,.9,.2,1), transform .65s cubic-bezier(.2,.9,.2,1);
 }
-#menu.menu-ativo{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
+#menu.menu-ativo{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 
-/* CARDS BEM CHOCOLATUDOS */
+/* CARDS */
 .card{
   position:relative;
   background:linear-gradient(170deg,#3A1911 0%,#230E0A 55%,#150806 100%);
-  border:1px solid rgba(226,182,117,.26);
-  border-radius:1.5rem;
-  padding:1.65rem;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  overflow:hidden;
+  border:1px solid rgba(226,182,117,.26);border-radius:1.5rem;padding:1.65rem;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
   box-shadow:0 22px 48px -20px rgba(0,0,0,.92), inset 0 1px 0 rgba(255,225,185,.12);
   transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease;
 }
-.card::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:4px;
-  background:linear-gradient(90deg,#4A2012,var(--gold),#4A2012);
-}
-.card:hover{
-  transform:translateY(-8px);
-  border-color:rgba(226,182,117,.68);
-  box-shadow:0 30px 65px -18px rgba(164,62,22,.78);
-}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#4A2012,var(--gold),#4A2012)}
+.card:hover{transform:translateY(-8px);border-color:rgba(226,182,117,.68);box-shadow:0 30px 65px -18px rgba(164,62,22,.78)}
 .tag-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  font-size:.7rem;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--gold);
-  background:rgba(226,182,117,.14);
-  border:1px solid rgba(226,182,117,.28);
-  padding:.3rem .7rem;
-  border-radius:999px;
-  margin-bottom:.8rem;
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--gold);background:rgba(226,182,117,.14);border:1px solid rgba(226,182,117,.28);
+  padding:.3rem .7rem;border-radius:999px;margin-bottom:.8rem;
 }
 .ph{
-  height:15.5rem;
-  border-radius:1.1rem;
-  overflow:hidden;
-  margin-bottom:1.15rem;
+  height:15.5rem;border-radius:1.1rem;overflow:hidden;margin-bottom:1.15rem;
   background:radial-gradient(circle at 50% 42%,#642B16 0%,#250F0A 68%,#120705 100%);
-  border:1px solid rgba(226,182,117,.18);
-  box-shadow:inset 0 0 24px rgba(0,0,0,.65);
+  border:1px solid rgba(226,182,117,.18);box-shadow:inset 0 0 24px rgba(0,0,0,.65);
 }
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
 .card:hover .ph img{transform:scale(1.08)}
 .btn{
-  width:100%;
-  padding:.95rem;
-  border-radius:.95rem;
-  font-weight:700;
-  font-size:.92rem;
-  color:var(--gold);
-  background:#140806;
-  border:1.5px solid rgba(226,182,117,.42);
-  transition:.25s;
-  cursor:pointer;
+  width:100%;padding:.95rem;border-radius:.95rem;font-weight:700;font-size:.92rem;color:var(--gold);
+  background:#140806;border:1.5px solid rgba(226,182,117,.42);transition:.25s;cursor:pointer;
 }
 .btn:hover{background:var(--gold);color:#190B08;box-shadow:0 10px 24px -10px rgba(226,182,117,.75)}
 .btn:active{transform:scale(.97)}
@@ -211,20 +147,20 @@ body{
 @keyframes pop{40%{transform:scale(1.12)}}
 
 /* carrinho */
-#cart{transform:translateY(140%);opacity:0;transition:.45s cubic-bezier(.2,.9,.2,1)}
+#cart{transform:translateY(140%);opacity:0;transition:.45s cubic-bezier(.2,.9,.2,1);margin-bottom:env(safe-area-inset-bottom,0px)}
 #cart.show{transform:none;opacity:1}
 
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
  .run{height:auto}.stick{position:relative;height:auto;min-height:100vh}
- .cta{position:relative;bottom:auto;margin-top:2rem}
- #menu{opacity:1;transform:none;pointer-events:auto;margin-top:0}
+ .cta{position:relative;bottom:auto;margin-top:2rem;pointer-events:auto}
+ #menu{opacity:1;transform:none;pointer-events:auto}
 }
 </style>
 </head>
 <body class="antialiased selection:bg-[#E2B675] selection:text-[#190B08]">
 
-<div class="choco-overlay" aria-hidden="true"></div>
+<div class="choco-overlay" id="choco" aria-hidden="true"></div>
 
 <header class="fixed top-0 inset-x-0 z-50 bg-[#1B0B08]/95 backdrop-blur-md border-b border-[#E2B675]/15 shadow-lg">
  <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between relative">
@@ -251,24 +187,22 @@ body{
 <!-- HERO -->
 <section id="inicio" class="run f" data-run>
  <div class="stick">
-  <div class="barra"></div>
-  <i class="dr" style="left:8%;--h:70px"></i><i class="dr" style="left:19%;--h:130px"></i><i class="dr" style="left:31%;--h:50px"></i><i class="dr" style="left:44%;--h:110px"></i><i class="dr" style="left:57%;--h:60px"></i><i class="dr" style="left:68%;--h:140px"></i><i class="dr" style="left:80%;--h:80px"></i><i class="dr" style="left:91%;--h:115px"></i>
   <div class="titulos serif font-bold">
    <h1 class="t1">Crocante por fora.</h1>
    <h1 class="t2 italic font-normal">Melt por dentro.</h1>
   </div>
   <div class="foto">
    <div class="glow"></div>
-   <canvas id="tela"></canvas>
+   <canvas id="tela" role="img" aria-label="Cookie Melt abrindo e revelando o recheio de chocolate"></canvas>
   </div>
-  <p id="dica-scroll" class="dica">Role até o cookie abrir por completo para ver o menu ↓</p>
+  <p class="dica">Role até o cookie abrir por completo para ver o menu ↓</p>
   <a href="#menu" onclick="irParaMenu(event)" class="cta bg-gold text-[#190B08] font-bold px-8 py-4 rounded-full shadow-2xl">Ver cardápio</a>
  </div>
 </section>
 
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
-<!-- CARDÁPIO (APARECE POR CIMA DO CHOCOLATE APÓS O COOKIE ABRIR POR COMPLETO) -->
+<!-- CARDÁPIO -->
 <section id="menu">
  <div class="max-w-5xl mx-auto px-4">
   <div class="text-center max-w-xl mx-auto mb-14 space-y-3">
@@ -279,7 +213,6 @@ body{
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-   <!-- BIGMELT (SABORES TRADICIONAIS + CRINKLES) -->
    <article class="card">
     <div>
      <span class="tag-pill">Clássicos &amp; Crinkles</span>
@@ -293,7 +226,6 @@ body{
     <button class="btn" onclick="abrir('bigmelt')">Escolher sabores <span id="badge-bigmelt" class="font-normal opacity-80"></span></button>
    </article>
 
-   <!-- MELTS VIP'S (SABORES ESPECIAIS) -->
    <article class="card">
     <div>
      <span class="tag-pill">Edição Especial</span>
@@ -332,14 +264,14 @@ body{
  </div>
 </footer>
 
-<!-- SELETOR DE SABORES -->
+<!-- SELETOR DE SABORES / MEU PEDIDO -->
 <div id="modal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/75 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)fechar()">
  <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#2E1610] to-[#200E0A] rounded-t-3xl sm:rounded-3xl border border-[#E2B675]/25 p-6 shadow-2xl">
   <div class="flex items-start justify-between gap-4 mb-1">
    <h3 id="mt" class="serif text-2xl font-bold">Escolha seus sabores</h3>
-   <button onclick="fechar()" class="text-2xl leading-none text-[#C7B09E] hover:text-white" aria-label="Fechar">×</button>
+   <button id="x" onclick="fechar()" class="text-2xl leading-none text-[#C7B09E] hover:text-white" aria-label="Fechar">×</button>
   </div>
-  <p id="msub" class="text-sm text-[#C7B09E] mb-4">BIGMELT (100g) · R$ 18,00 cada</p>
+  <p id="msub" class="text-sm text-[#C7B09E] mb-4"></p>
   <div id="lista"></div>
   <button onclick="fechar()" class="w-full mt-6 bg-gold text-[#190B08] font-bold py-3.5 rounded-xl hover:bg-[#d4a563] transition">Concluir</button>
  </div>
@@ -347,8 +279,10 @@ body{
 
 <!-- CARRINHO -->
 <div id="cart" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-50 bg-[#E2B675] text-[#190B08] p-4 rounded-2xl shadow-2xl flex items-center justify-between gap-4">
- <div class="flex items-center gap-3"><span class="text-2xl">🛒</span>
-  <div><p class="font-bold text-sm leading-tight"><span id="n">0</span> itens</p><p class="text-xs font-semibold opacity-80">Total: R$ <span id="tot">0,00</span></p></div></div>
+ <button onclick="abrir('pedido')" class="flex items-center gap-3 text-left" aria-label="Ver meu pedido">
+  <span class="text-2xl">🛒</span>
+  <span><span class="block font-bold text-sm leading-tight" aria-live="polite"><span id="n">0</span> itens</span><span class="block text-xs font-semibold opacity-80">Total: R$ <span id="tot">0,00</span> · ver pedido</span></span>
+ </button>
  <button onclick="zap()" class="bg-[#190B08] text-white font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-black transition">Pedir no WhatsApp</button>
 </div>
 
@@ -369,201 +303,237 @@ const SABORES = [
  {g:'Sabores especiais', id:'marsh',       img:'marshmallow_melt.png', nome:'Marshmallow Melt',     desc:'Chocolate preto com gotas de chocolate branco com marshmallow', vip:true},
  {g:'Sabores especiais', id:'caramelt',    img:'caramelt.png',         nome:'Caramelt',             vip:true}
 ];
-
 const TOTAL_FRAMES = 96;
 const LIMIAR_COOKIE_ABERTO = 0.96;
+const CHAVE_PEDIDO = 'melt-pedido';
 
-function liberarMenu(){
- const menuEl = document.getElementById('menu');
- if (menuEl) menuEl.classList.add('menu-ativo');
-}
+/* ===== UTILIDADES ===== */
+const fmt = v => v.toFixed(2).replace('.', ',');
+const pad = n => String(n).padStart(3, '0');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const sabor = id => SABORES.find(s => s.id === id);
+const nomeCompleto = s => `${s.vip ? "MELTS VIP'S" : 'BIGMELT (100g)'} - ${s.nome}`;
 
+function liberarMenu(){ document.getElementById('menu')?.classList.add('menu-ativo'); }
 function irParaMenu(e){
  if (e) e.preventDefault();
  liberarMenu();
- const menuEl = document.getElementById('menu');
- if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth' });
+ document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
 }
 
-/* ===== CARRINHO ===== */
-const fmt = v => v.toFixed(2).replace('.', ',');
+/* ===== PEDIDO (id -> quantidade, guardado no navegador) ===== */
 const cart = {};
+function salvar(){ try { localStorage.setItem(CHAVE_PEDIDO, JSON.stringify(cart)); } catch(e){} }
+function recuperar(){
+ try {
+  const salvo = JSON.parse(localStorage.getItem(CHAVE_PEDIDO) || '{}');
+  SABORES.forEach(s => { const q = parseInt(salvo[s.id], 10); if (q > 0 && q < 100) cart[s.id] = q; });
+ } catch(e){}
+}
 
-function mudar(key, nome, preco, d){
- const it = cart[key] || (cart[key] = {nome, preco, qtd:0});
- it.qtd = Math.max(0, it.qtd + d);
+function mudar(id, d){
+ cart[id] = Math.max(0, (cart[id] || 0) + d);
+ salvar();
+ atualizar();
+}
+function esvaziar(){
+ SABORES.forEach(s => delete cart[s.id]);
+ salvar();
  atualizar();
 }
 
-function atualizar(){
- let n = 0, total = 0, big = 0, vip = 0;
- for(const k in cart){
-  n += cart[k].qtd;
-  total += cart[k].qtd * cart[k].preco;
-  if(k.startsWith('sabor-')){
-   const sid = k.replace('sabor-', '');
-   const sab = SABORES.find(s => s.id === sid);
-   if(sab?.vip) vip += cart[k].qtd;
-   else big += cart[k].qtd;
-  }
- }
+function atualizar(anim = true){
+ let n = 0, big = 0, vip = 0;
+ SABORES.forEach(s => { const q = cart[s.id] || 0; n += q; if (s.vip) vip += q; else big += q; });
+ const total = n * PRECO_BIG;
  const w = document.getElementById('cart');
  w.classList.toggle('show', n > 0);
  document.getElementById('n').textContent = n;
  document.getElementById('tot').textContent = fmt(total);
- w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop');
+ if (anim) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
  document.getElementById('badge-bigmelt').textContent = big ? `(${big} no pedido)` : '';
  document.getElementById('badge-vip').textContent = vip ? `(${vip} no pedido)` : '';
- SABORES.forEach(s => { const e = document.getElementById('q-sabor-'+s.id); if(e) e.textContent = cart['sabor-'+s.id]?.qtd || 0; });
+ if (modo === 'pedido') renderPedido();
+ document.querySelectorAll('[data-q]').forEach(e => e.textContent = cart[e.dataset.q] || 0);
 }
 
 function zap(){
+ const itens = SABORES.filter(s => cart[s.id] > 0);
+ if (!itens.length) return;
  let t = "Olá! Gostaria de fazer um pedido na Melt Cookies:\n\n", total = 0;
- for(const k in cart){
-  const it = cart[k]; if(!it.qtd) continue;
-  t += `• ${it.qtd}x ${it.nome} - R$ ${fmt(it.qtd*it.preco)}\n`; total += it.qtd*it.preco;
- }
+ itens.forEach(s => {
+  const q = cart[s.id];
+  t += `• ${q}x ${nomeCompleto(s)} - R$ ${fmt(q * PRECO_BIG)}\n`;
+  total += q * PRECO_BIG;
+ });
  t += `\n*Total do pedido:* R$ ${fmt(total)}\n\nQuero combinar a entrega!`;
  window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(t)}`, '_blank');
 }
 
-/* ===== SELETOR DE SABORES ===== */
-function renderLista(apenasVip){
- const itens = SABORES.filter(s => Boolean(s.vip) === Boolean(apenasVip));
+/* ===== JANELA: sabores do Bigmelt, sabores VIP e "meu pedido" ===== */
+const modal = document.getElementById('modal');
+let modo = null, focoAnterior = null;
+
+const botoes = id => `
+   <div class="flex items-center gap-3 shrink-0">
+    <button class="sb mini" onclick="mudar('${id}',-1)" aria-label="Remover um">−</button>
+    <b data-q="${id}" class="w-5 text-center">${cart[id] || 0}</b>
+    <button class="sb mini" onclick="mudar('${id}',1)" aria-label="Adicionar um">+</button>
+   </div>`;
+
+function renderLista(ehVip){
  let g = '', h = '';
- itens.forEach(s => {
-  if(s.g !== g){ g = s.g; h += `<h4 class="text-gold font-bold text-sm mt-4 mb-1">${g}</h4>`; }
-  const prefixo = apenasVip ? "MELTS VIP'S" : "BIGMELT (100g)";
-  const nome = `${prefixo} - ${s.nome}`;
-  const qtdAtual = cart['sabor-'+s.id]?.qtd || 0;
+ SABORES.filter(s => Boolean(s.vip) === ehVip).forEach(s => {
+  if (s.g !== g){ g = s.g; h += `<h4 class="text-gold font-bold text-sm mt-4 mb-1">${g}</h4>`; }
   h += `<div class="flex items-center justify-between gap-3 py-3 border-b border-white/10">
    <div class="flex items-center gap-3">
     <div class="relative grid place-items-center w-16 h-16 shrink-0 rounded-xl bg-[#140907] border border-[#E2B675]/15 overflow-hidden text-xl">🍪<img src="${PASTA_SABORES}/${s.img}" alt="${s.nome}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>
     <div><p class="font-semibold">${s.nome}</p>${s.desc ? `<p class="text-xs text-[#C7B09E] mt-0.5">${s.desc}</p>` : ''}</div>
-   </div>
-   <div class="flex items-center gap-3 shrink-0">
-    <button class="sb mini" onclick="mudar('sabor-${s.id}','${nome}',${PRECO_BIG},-1)" aria-label="Remover ${s.nome}">−</button>
-    <b id="q-sabor-${s.id}" class="w-5 text-center">${qtdAtual}</b>
-    <button class="sb mini" onclick="mudar('sabor-${s.id}','${nome}',${PRECO_BIG},1)" aria-label="Adicionar ${s.nome}">+</button>
-   </div></div>`;
+   </div>${botoes(s.id)}</div>`;
  });
  document.getElementById('lista').innerHTML = h;
 }
 
-const modal = document.getElementById('modal');
-function abrir(tipo = 'bigmelt'){
- const ehVip = tipo === 'vip';
- document.getElementById('mt').textContent = ehVip ? "MELTS VIP'S · Sabores Especiais" : "BIGMELT · Escolha seus sabores";
- document.getElementById('msub').textContent = ehVip ? "Sabores especiais da casa · R$ 18,00 cada" : "BIGMELT (100g) · R$ 18,00 cada";
- renderLista(ehVip);
- modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden';
+function renderPedido(){
+ const itens = SABORES.filter(s => cart[s.id] > 0);
+ const el = document.getElementById('lista');
+ if (!itens.length){ el.innerHTML = '<p class="py-6 text-center text-[#C7B09E]">Seu pedido está vazio. Escolha seus sabores no cardápio.</p>'; return; }
+ const total = itens.reduce((t, s) => t + cart[s.id] * PRECO_BIG, 0);
+ el.innerHTML = itens.map(s => `
+  <div class="flex items-center justify-between gap-3 py-3 border-b border-white/10">
+   <div><p class="font-semibold">${s.nome}</p><p class="text-xs text-[#C7B09E] mt-0.5">${s.vip ? "MELTS VIP'S" : 'BIGMELT (100g)'} · R$ ${fmt(PRECO_BIG)} cada</p></div>${botoes(s.id)}
+  </div>`).join('') + `
+  <div class="flex justify-between items-center pt-4"><span class="text-[#C7B09E]">Total</span><b class="text-gold text-xl">R$ ${fmt(total)}</b></div>
+  <button onclick="esvaziar()" class="mt-3 text-xs text-[#C7B09E] underline hover:text-white">Esvaziar pedido</button>`;
 }
-function fechar(){ modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
-addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
-/* ===== HERO COM DESKTOP/MOBILE FRAMES + REVELAÇÃO DO MENU ===== */
+function abrir(tipo = 'bigmelt'){
+ modo = tipo; focoAnterior = document.activeElement;
+ const t = {
+  vip:     ["MELTS VIP'S · Sabores Especiais", "Sabores especiais da casa · R$ 18,00 cada"],
+  bigmelt: ["BIGMELT · Escolha seus sabores", "BIGMELT (100g) · R$ 18,00 cada"],
+  pedido:  ["Seu pedido", "Revise antes de enviar pelo WhatsApp"]
+ }[tipo];
+ document.getElementById('mt').textContent = t[0];
+ document.getElementById('msub').textContent = t[1];
+ if (tipo === 'pedido') renderPedido(); else renderLista(tipo === 'vip');
+ modal.classList.remove('hidden'); modal.classList.add('flex');
+ document.body.style.overflow = 'hidden';
+ document.getElementById('x').focus();
+}
+function fechar(){
+ if (modal.classList.contains('hidden')) return;
+ modal.classList.add('hidden'); modal.classList.remove('flex');
+ document.body.style.overflow = ''; modo = null;
+ focoAnterior?.focus();
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+modal.addEventListener('keydown', e => {   // mantém o Tab dentro da janela
+ if (e.key !== 'Tab') return;
+ const f = [...modal.querySelectorAll('button')].filter(b => b.offsetParent !== null);
+ if (!f.length) return;
+ const a = f[0], z = f[f.length - 1];
+ if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+ else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+});
+
+recuperar();
+atualizar(false);
+
+/* ===== HERO: frames controlados pela rolagem + revelação do menu ===== */
 (function(){
  const faixaEl = document.getElementById('faixa');
- if (faixaEl) {
-  faixaEl.innerHTML = 'Crocante por fora<span>·</span>Melt por dentro<span>·</span>'.repeat(10);
- }
+ if (faixaEl) faixaEl.innerHTML = 'Crocante por fora<span>·</span>Melt por dentro<span>·</span>'.repeat(10);
 
  const run = document.querySelector('[data-run]');
  const tela = document.getElementById('tela');
+ const choco = document.getElementById('choco');
  if (!run || !tela) return;
-
  const ctx = tela.getContext('2d');
 
- if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
+ if (matchMedia('(prefers-reduced-motion:reduce)').matches){
   run.style.setProperty('--p', '1');
   document.documentElement.style.setProperty('--p', '1');
   liberarMenu();
   return;
  }
 
- const pastaDispositivo = window.innerWidth < 768 ? 'mobile' : 'desktop';
+ // procura os frames em desktop/ ou mobile/ (frame_001.webp) e, se não houver, em frames/ (f001.webp, .jpg, .png)
+ const pasta = innerWidth < 768 ? 'mobile' : 'desktop';
+ const PADROES = [
+  i => `${pasta}/frame_${pad(i)}.webp`,
+  i => `frames/f${pad(i)}.webp`,
+  i => `frames/f${pad(i)}.jpg`,
+  i => `frames/f${pad(i)}.png`
+ ];
  const frames = new Array(TOTAL_FRAMES).fill(null);
- let alvo = 0;
- let atual = 0;
- let ultimoIdx = -1;
+ let alvo = 0, atual = 0, ultimoIdx = -1, rodando = false;
+ const idxAtual = () => clamp(Math.round(atual * (TOTAL_FRAMES - 1)), 0, TOTAL_FRAMES - 1);
 
- function urlFrame(i) {
-  const num = String(i + 1).padStart(3, '0');
-  return `${pastaDispositivo}/frame_${num}.webp`;
+ function acharPadrao(k){
+  if (k >= PADROES.length) return;
+  const t = new Image();
+  t.onload = () => carregar(PADROES[k]);
+  t.onerror = () => acharPadrao(k + 1);
+  t.src = PADROES[k](1);
+ }
+ function carregar(url){
+  for (let i = 0; i < TOTAL_FRAMES; i++){
+   const im = new Image();
+   im.decoding = 'async';
+   im.onload = () => { frames[i] = im; if (i === idxAtual()) desenhar(i); };
+   im.onerror = () => { frames[i] = false; };
+   im.src = url(i + 1);
+  }
  }
 
- for (let i = 0; i < TOTAL_FRAMES; i++) {
-  const im = new Image();
-  im.decoding = 'async';
-  im.onload = () => {
-   frames[i] = im;
-   if (i === 0) {
-    tela.width = im.naturalWidth || 800;
-    tela.height = im.naturalHeight || 600;
-    desenhar(0);
-   }
-  };
-  im.onerror = () => {
-   frames[i] = false;
-  };
-  im.src = urlFrame(i);
- }
-
- function frameDisponivel(idx) {
-  if (frames[idx] && frames[idx].complete && frames[idx].naturalWidth) return frames[idx];
-  for (let d = 1; d < TOTAL_FRAMES; d++) {
-   const a = frames[idx - d];
-   if (a && a.complete && a.naturalWidth) return a;
-   const p = frames[idx + d];
-   if (p && p.complete && p.naturalWidth) return p;
+ function frameDisponivel(idx){
+  const ok = im => im && im.complete && im.naturalWidth;
+  if (ok(frames[idx])) return frames[idx];
+  for (let d = 1; d < TOTAL_FRAMES; d++){
+   if (ok(frames[idx - d])) return frames[idx - d];
+   if (ok(frames[idx + d])) return frames[idx + d];
   }
   return null;
  }
-
- function desenhar(idx) {
+ function desenhar(idx){
   const im = frameDisponivel(idx);
   if (!im) return;
-
-  if (tela.width !== im.naturalWidth || tela.height !== im.naturalHeight) {
-   tela.width = im.naturalWidth;
-   tela.height = im.naturalHeight;
+  if (tela.width !== im.naturalWidth || tela.height !== im.naturalHeight){
+   tela.width = im.naturalWidth; tela.height = im.naturalHeight;
   }
   ctx.clearRect(0, 0, tela.width, tela.height);
   ctx.drawImage(im, 0, 0, tela.width, tela.height);
   ultimoIdx = idx;
  }
 
- function atualizarAlvo() {
+ function atualizarAlvo(){
   const b = run.getBoundingClientRect();
-  const total = Math.max(1, b.height - innerHeight);
-  alvo = Math.min(1, Math.max(0, -b.top / total));
-
-  const maxDocScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const pageP = Math.min(1, Math.max(0, window.scrollY / maxDocScroll));
-  document.documentElement.style.setProperty('--p', pageP.toFixed(4));
-
-  if (alvo >= LIMIAR_COOKIE_ABERTO) {
-   liberarMenu();
-  }
+  alvo = clamp(-b.top / Math.max(1, b.height - innerHeight));
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  document.documentElement.style.setProperty('--p', clamp(scrollY / maxScroll).toFixed(4));
+  if (alvo >= LIMIAR_COOKIE_ABERTO) liberarMenu();
+  run.classList.toggle('fim', alvo > .8);
+  // gotas de chocolate: aparecem quando o cookie abre e somem ao sair do hero
+  const saiu = clamp((innerHeight - b.bottom) / (innerHeight * .5));
+  if (choco) choco.style.opacity = (clamp((alvo - .65) * 2.8) * (1 - saiu)).toFixed(3);
  }
 
- function loop() {
+ function passo(){
   atual += (alvo - atual) * 0.22;
   if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
-
   run.style.setProperty('--p', atual.toFixed(4));
-
-  if (TOTAL_FRAMES > 1) {
-   const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(atual * (TOTAL_FRAMES - 1))));
-   if (idx !== ultimoIdx) desenhar(idx);
-  }
-  requestAnimationFrame(loop);
+  const idx = idxAtual();
+  if (idx !== ultimoIdx) desenhar(idx);
+  if (atual !== alvo) requestAnimationFrame(passo); else rodando = false;
  }
+ function acordar(){ if (!rodando){ rodando = true; requestAnimationFrame(passo); } }
 
- window.addEventListener('scroll', atualizarAlvo, { passive: true });
- window.addEventListener('resize', atualizarAlvo, { passive: true });
- atualizarAlvo();
- requestAnimationFrame(loop);
+ const aoRolar = () => { atualizarAlvo(); acordar(); };
+ addEventListener('scroll', aoRolar, { passive: true });
+ addEventListener('resize', aoRolar, { passive: true });
+ acharPadrao(0);
+ aoRolar();
 })();
 </script>
 </body>
