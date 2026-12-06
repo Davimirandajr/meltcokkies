@@ -11,8 +11,8 @@
 <style>
 :root{
   --gold:#E2B675;
-  --choco-dark:#140907;
-  --choco-bg:#1D0D0A;
+  --choco-dark:#120705;
+  --choco-bg:#1B0C09;
   --choco-card:#2A140F;
   --p:0;
 }
@@ -20,8 +20,8 @@ html{scroll-behavior:smooth}
 body{
   font-family:'Plus Jakarta Sans',sans-serif;
   background:
-    radial-gradient(circle at 50% 12%, rgba(120, 52, 24, 0.26), transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(75, 34, 20, 0.22), transparent 50%),
+    radial-gradient(circle at 50% 15%, rgba(126, 52, 22, 0.28), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(74, 31, 16, 0.25), transparent 50%),
     var(--choco-bg);
   color:#F7EBE1;
   overflow-x:hidden;
@@ -30,7 +30,7 @@ body{
 .text-gold{color:var(--gold)}.bg-gold{background:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* CALDA DE CHOCOLATE ORGÂNICA NO HEADER (SEM APARÊNCIA REDONDA) */
+/* CALDA DE CHOCOLATE ORGÂNICA NO HEADER */
 .header-drip{
   position:absolute;
   left:0;right:0;bottom:-5px;
@@ -45,15 +45,7 @@ body{
   min-height:3px;
   height:calc(3px + var(--p) * var(--h, 22px));
   background:linear-gradient(180deg,#542515 0%,#33150B 70%,#1E0C08 100%);
-  clip-path:polygon(
-    0% 0%,
-    100% 0%,
-    92% 45%,
-    76% 88%,
-    55% 100%,
-    32% 84%,
-    12% 42%
-  );
+  clip-path:polygon(0% 0%,100% 0%,92% 45%,76% 88%,55% 100%,32% 84%,12% 42%);
   pointer-events:none;
   z-index:1;
   filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
@@ -61,31 +53,41 @@ body{
 }
 
 /* HERO: a rolagem controla tudo pela variável --p (0 a 1) */
-.run{height:320vh}
+.run{height:350vh;position:relative;z-index:10}
 .run.f .barra,.run.f .dr{display:none}
-.run.f .foto{transform:none;width:min(96vw,1040px)}
+.run.f .foto{transform:none;width:min(96vw,1060px)}
 .run.f .foto canvas{
   border-radius:0;
   box-shadow:none;
   mix-blend-mode:lighten;
-  -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.58) 72%,transparent 98%);
-  mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 45%,rgba(0,0,0,.58) 72%,transparent 98%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 46%,rgba(0,0,0,.6) 74%,transparent 99%);
+  mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 46%,rgba(0,0,0,.6) 74%,transparent 99%);
 }
 .stick{
   position:sticky;top:0;height:100vh;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding-top:5.5rem;padding-bottom:4.5rem;
-  background:radial-gradient(ellipse 75% 65% at 50% 58%,#3E1B10 0%,#220F0B 52%,var(--choco-bg) 82%);
+  background:radial-gradient(ellipse 78% 68% at 50% 58%,#421C10 0%,#230F0B 52%,var(--choco-bg) 84%);
 }
 .titulos{position:relative;height:clamp(4rem,12vh,7.5rem);width:100%;text-align:center;z-index:3}
-.titulos h1{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 1rem;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1;text-shadow:0 6px 32px rgba(0,0,0,.78)}
+.titulos h1{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 1rem;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1;text-shadow:0 6px 32px rgba(0,0,0,.82)}
 .t1{opacity:calc(1 - var(--p)*2.4)}
 .t2{opacity:calc((var(--p) - .4)*3);color:var(--gold)}
-.foto{position:relative;width:min(92vw,760px);margin-top:.75rem;transform:translateY(calc(var(--p)*-2vh)) scale(calc(.9 + var(--p)*.18))}
-.foto canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
+.foto{position:relative;width:min(92vw,780px);margin-top:.75rem;transform:translateY(calc(var(--p)*-2vh)) scale(calc(.9 + var(--p)*.18))}
+.foto canvas{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}
+.choco-overlay{
+  position:fixed;
+  inset:0;
+  z-index:25;
+  pointer-events:none;
+  background:url('chocolate_gotas.png') center/cover no-repeat;
+  opacity:calc(max(0, min(1, (var(--p) - 0.65) * 2.2)));
+  mix-blend-mode:multiply;
+  transition:opacity .12s linear;
+}
 .glow{
   position:absolute;inset:-22%;z-index:-1;
-  background:radial-gradient(circle,rgba(146,64,28,.45),rgba(226,182,117,.18) 45%,transparent 72%);
+  background:radial-gradient(circle,rgba(156,66,26,.48),rgba(226,182,117,.18) 45%,transparent 72%);
   opacity:calc(.35 + var(--p)*.65);
   pointer-events:none;
 }
@@ -95,12 +97,14 @@ body{
 @keyframes bob{50%{transform:translateY(7px)}}
 .cta{position:absolute;bottom:2rem;z-index:4;opacity:calc((var(--p) - .75)*4)}
 
-/* faixa chocolatuda discreta (sem bloco amarelo forte) */
+/* faixa chocolatuda discreta */
 .faixa{
-  background:linear-gradient(90deg,#180B08 0%,#26120D 50%,#180B08 100%);
+  position:relative;
+  z-index:30;
+  background:linear-gradient(90deg,#180B08 0%,#29130D 50%,#180B08 100%);
   color:#E2B675;
-  border-top:1px solid rgba(226,182,117,.16);
-  border-bottom:1px solid rgba(226,182,117,.16);
+  border-top:1px solid rgba(226,182,117,.18);
+  border-bottom:1px solid rgba(226,182,117,.18);
   overflow:hidden;
   white-space:nowrap;
   font-weight:600;
@@ -111,45 +115,94 @@ body{
 .faixa span{margin:0 1.4rem;opacity:.85}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* cards chocolatudos */
+/* MENU APARECE POR CIMA DO CHOCOLATE APÓS O COOKIE ABRIR POR COMPLETO */
+#menu{
+  position:relative;
+  z-index:35;
+  margin-top:-12vh;
+  padding-top:6rem;
+  padding-bottom:6rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(110, 42, 16, 0.45), transparent 55%),
+    linear-gradient(180deg, rgba(24, 10, 7, 0.96) 0%, #140806 100%);
+  border-top:1px solid rgba(226,182,117,.24);
+  box-shadow:0 -24px 70px rgba(0,0,0,.9);
+  opacity:0;
+  transform:translateY(64px) scale(.98);
+  pointer-events:none;
+  transition:opacity .65s cubic-bezier(.2,.9,.2,1), transform .65s cubic-bezier(.2,.9,.2,1);
+}
+#menu.menu-ativo{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+/* CARDS BEM CHOCOLATUDOS */
 .card{
-  background:linear-gradient(180deg,#2F1610 0%,#220F0B 100%);
-  border:1px solid rgba(226,182,117,.16);
-  border-radius:1.35rem;
-  padding:1.5rem;
+  position:relative;
+  background:linear-gradient(170deg,#3A1911 0%,#230E0A 55%,#150806 100%);
+  border:1px solid rgba(226,182,117,.26);
+  border-radius:1.5rem;
+  padding:1.65rem;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+  overflow:hidden;
+  box-shadow:0 22px 48px -20px rgba(0,0,0,.92), inset 0 1px 0 rgba(255,225,185,.12);
+  transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:4px;
+  background:linear-gradient(90deg,#4A2012,var(--gold),#4A2012);
 }
 .card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(226,182,117,.52);
-  box-shadow:0 24px 55px -24px rgba(130,54,22,.65);
+  transform:translateY(-8px);
+  border-color:rgba(226,182,117,.68);
+  box-shadow:0 30px 65px -18px rgba(164,62,22,.78);
+}
+.tag-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  font-size:.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--gold);
+  background:rgba(226,182,117,.14);
+  border:1px solid rgba(226,182,117,.28);
+  padding:.3rem .7rem;
+  border-radius:999px;
+  margin-bottom:.8rem;
 }
 .ph{
-  height:14.5rem;
-  border-radius:1rem;
+  height:15.5rem;
+  border-radius:1.1rem;
   overflow:hidden;
   margin-bottom:1.15rem;
-  background:radial-gradient(circle at 50% 42%,#572715 0%,#240F0A 68%,#130806 100%);
-  border:1px solid rgba(226,182,117,.1);
+  background:radial-gradient(circle at 50% 42%,#642B16 0%,#250F0A 68%,#120705 100%);
+  border:1px solid rgba(226,182,117,.18);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.65);
 }
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.07)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.card:hover .ph img{transform:scale(1.08)}
 .btn{
   width:100%;
-  padding:.9rem;
-  border-radius:.9rem;
+  padding:.95rem;
+  border-radius:.95rem;
   font-weight:700;
   font-size:.92rem;
   color:var(--gold);
-  background:#160907;
-  border:1.5px solid rgba(226,182,117,.35);
+  background:#140806;
+  border:1.5px solid rgba(226,182,117,.42);
   transition:.25s;
   cursor:pointer;
 }
-.btn:hover{background:var(--gold);color:#190B08}
+.btn:hover{background:var(--gold);color:#190B08;box-shadow:0 10px 24px -10px rgba(226,182,117,.75)}
 .btn:active{transform:scale(.97)}
 .sb{width:2.3rem;height:2.3rem;border-radius:.7rem;font-size:1.2rem;font-weight:700;cursor:pointer;transition:.15s}
 .mini{background:rgba(226,182,117,.16);color:var(--gold)}
@@ -165,10 +218,13 @@ body{
  *{animation:none!important;transition:none!important}
  .run{height:auto}.stick{position:relative;height:auto;min-height:100vh}
  .cta{position:relative;bottom:auto;margin-top:2rem}
+ #menu{opacity:1;transform:none;pointer-events:auto;margin-top:0}
 }
 </style>
 </head>
 <body class="antialiased selection:bg-[#E2B675] selection:text-[#190B08]">
+
+<div class="choco-overlay" aria-hidden="true"></div>
 
 <header class="fixed top-0 inset-x-0 z-50 bg-[#1B0B08]/95 backdrop-blur-md border-b border-[#E2B675]/15 shadow-lg">
  <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between relative">
@@ -178,10 +234,10 @@ body{
   </a>
   <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
    <a href="#inicio" class="hover:text-gold transition">Início</a>
-   <a href="#menu" class="hover:text-gold transition">Cardápio</a>
+   <a href="#menu" onclick="irParaMenu(event)" class="hover:text-gold transition">Cardápio</a>
    <a href="#segredo" class="hover:text-gold transition">O Segredo</a>
   </nav>
-  <a href="#menu" class="bg-gold hover:bg-[#d4a563] text-[#190B08] font-bold px-5 py-2.5 rounded-full text-sm transition hover:scale-105 shadow-md">Ver Cardápio</a>
+  <a href="#menu" onclick="irParaMenu(event)" class="bg-gold hover:bg-[#d4a563] text-[#190B08] font-bold px-5 py-2.5 rounded-full text-sm transition hover:scale-105 shadow-md">Ver Cardápio</a>
  </div>
  <div class="header-drip" aria-hidden="true"></div>
  <i class="header-melt" style="left:7%;width:28px;--h:20px" aria-hidden="true"></i>
@@ -205,17 +261,18 @@ body{
    <div class="glow"></div>
    <canvas id="tela"></canvas>
   </div>
-  <p id="dica-scroll" class="dica">Role para derreter ↓</p>
-  <a href="#menu" class="cta bg-gold text-[#190B08] font-bold px-8 py-4 rounded-full shadow-2xl">Fazer pedido agora</a>
+  <p id="dica-scroll" class="dica">Role até o cookie abrir por completo para ver o menu ↓</p>
+  <a href="#menu" onclick="irParaMenu(event)" class="cta bg-gold text-[#190B08] font-bold px-8 py-4 rounded-full shadow-2xl">Ver cardápio</a>
  </div>
 </section>
 
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
-<!-- CARDÁPIO -->
-<section id="menu" class="py-24 bg-[#140907]">
+<!-- CARDÁPIO (APARECE POR CIMA DO CHOCOLATE APÓS O COOKIE ABRIR POR COMPLETO) -->
+<section id="menu">
  <div class="max-w-5xl mx-auto px-4">
   <div class="text-center max-w-xl mx-auto mb-14 space-y-3">
+   <span class="tag-pill">Recém-saídos do forno</span>
    <h2 class="serif text-3xl sm:text-5xl font-bold">Nosso Cardápio</h2>
    <div class="w-14 h-1 bg-gold mx-auto rounded-full"></div>
    <p class="text-[#C7B09E]">Escolha seus favoritos e monte o seu pedido.</p>
@@ -225,10 +282,11 @@ body{
    <!-- BIGMELT (SABORES TRADICIONAIS + CRINKLES) -->
    <article class="card">
     <div>
+     <span class="tag-pill">Clássicos &amp; Crinkles</span>
      <div class="ph"><img src="cokkies/bigmelt.png" alt="Bigmelt" loading="lazy" onerror="this.style.display='none'"></div>
      <div class="flex justify-between items-start gap-3 mb-2">
-      <h3 class="serif text-xl font-bold">BIGMELT (100g)</h3>
-      <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 18,00</span>
+      <h3 class="serif text-2xl font-bold">BIGMELT (100g)</h3>
+      <span class="text-gold font-bold text-xl whitespace-nowrap">R$ 18,00</span>
      </div>
      <p class="text-[#C7B09E] text-sm leading-relaxed mb-6">Big Melt Tradicional, Melt Choc, Red Velvet, Melt Gotas Chocwhite, Crinkle Red e Crinkle Cookie.</p>
     </div>
@@ -238,10 +296,11 @@ body{
    <!-- MELTS VIP'S (SABORES ESPECIAIS) -->
    <article class="card">
     <div>
+     <span class="tag-pill">Edição Especial</span>
      <div class="ph"><img src="cokkies/kindermelt.png" alt="Melts VIP's - Sabores Especiais" loading="lazy" onerror="this.style.display='none'"></div>
      <div class="flex justify-between items-start gap-3 mb-2">
-      <h3 class="serif text-xl font-bold">MELTS VIP'S</h3>
-      <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 18,00</span>
+      <h3 class="serif text-2xl font-bold">MELTS VIP'S</h3>
+      <span class="text-gold font-bold text-xl whitespace-nowrap">R$ 18,00</span>
      </div>
      <p class="text-[#C7B09E] text-sm leading-relaxed mb-6">Sabores especiais: Kindermelt, Marshmallow Melt e Caramelt com recheios irresistíveis.</p>
     </div>
@@ -312,8 +371,19 @@ const SABORES = [
 ];
 
 const TOTAL_FRAMES = 96;
-const PASTA_FRAMES = 'frames';
-const EXTENSOES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+const LIMIAR_COOKIE_ABERTO = 0.96;
+
+function liberarMenu(){
+ const menuEl = document.getElementById('menu');
+ if (menuEl) menuEl.classList.add('menu-ativo');
+}
+
+function irParaMenu(e){
+ if (e) e.preventDefault();
+ liberarMenu();
+ const menuEl = document.getElementById('menu');
+ if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth' });
+}
 
 /* ===== CARRINHO ===== */
 const fmt = v => v.toFixed(2).replace('.', ',');
@@ -391,7 +461,7 @@ function abrir(tipo = 'bigmelt'){
 function fechar(){ modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
 addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
-/* ===== HERO + CALDA NO HEADER ===== */
+/* ===== HERO COM DESKTOP/MOBILE FRAMES + REVELAÇÃO DO MENU ===== */
 (function(){
  const faixaEl = document.getElementById('faixa');
  if (faixaEl) {
@@ -405,54 +475,39 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
  const ctx = tela.getContext('2d');
 
  if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  run.style.setProperty('--p', '.85');
-  document.documentElement.style.setProperty('--p', '.85');
+  run.style.setProperty('--p', '1');
+  document.documentElement.style.setProperty('--p', '1');
+  liberarMenu();
   return;
  }
 
- let extAtiva = null;
+ const pastaDispositivo = window.innerWidth < 768 ? 'mobile' : 'desktop';
  const frames = new Array(TOTAL_FRAMES).fill(null);
  let alvo = 0;
  let atual = 0;
  let ultimoIdx = -1;
 
- function urlFrame(i, ext) {
+ function urlFrame(i) {
   const num = String(i + 1).padStart(3, '0');
-  return `${PASTA_FRAMES}/f${num}.${ext}`;
+  return `${pastaDispositivo}/frame_${num}.webp`;
  }
 
- function iniciarCarga(ext) {
-  extAtiva = ext;
-  for (let i = 0; i < TOTAL_FRAMES; i++) {
-   const im = new Image();
-   im.decoding = 'async';
-   im.onload = () => {
-    frames[i] = im;
-    if (i === 0) {
-     tela.width = im.naturalWidth || 800;
-     tela.height = im.naturalHeight || 600;
-     desenhar(0);
-    }
-   };
-   im.onerror = () => {
-    frames[i] = false;
-   };
-   im.src = urlFrame(i, ext);
-  }
+ for (let i = 0; i < TOTAL_FRAMES; i++) {
+  const im = new Image();
+  im.decoding = 'async';
+  im.onload = () => {
+   frames[i] = im;
+   if (i === 0) {
+    tela.width = im.naturalWidth || 800;
+    tela.height = im.naturalHeight || 600;
+    desenhar(0);
+   }
+  };
+  im.onerror = () => {
+   frames[i] = false;
+  };
+  im.src = urlFrame(i);
  }
-
- (function descobrirExtensao() {
-  let k = 0;
-  function tentar() {
-   if (k >= EXTENSOES.length) return;
-   const ext = EXTENSOES[k++];
-   const teste = new Image();
-   teste.onload = () => iniciarCarga(ext);
-   teste.onerror = tentar;
-   teste.src = urlFrame(0, ext);
-  }
-  tentar();
- })();
 
  function frameDisponivel(idx) {
   if (frames[idx] && frames[idx].complete && frames[idx].naturalWidth) return frames[idx];
@@ -466,7 +521,6 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
  }
 
  function desenhar(idx) {
-  if (!extAtiva) return;
   const im = frameDisponivel(idx);
   if (!im) return;
 
@@ -487,6 +541,10 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
   const maxDocScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const pageP = Math.min(1, Math.max(0, window.scrollY / maxDocScroll));
   document.documentElement.style.setProperty('--p', pageP.toFixed(4));
+
+  if (alvo >= LIMIAR_COOKIE_ABERTO) {
+   liberarMenu();
+  }
  }
 
  function loop() {
@@ -495,7 +553,7 @@ addEventListener('keydown', e => { if(e.key === 'Escape') fechar(); });
 
   run.style.setProperty('--p', atual.toFixed(4));
 
-  if (extAtiva && TOTAL_FRAMES > 1) {
+  if (TOTAL_FRAMES > 1) {
    const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(atual * (TOTAL_FRAMES - 1))));
    if (idx !== ultimoIdx) desenhar(idx);
   }
