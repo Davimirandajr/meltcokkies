@@ -210,7 +210,7 @@ body{
       <div class="ph"><img src="cokkies/kindermelt.png" alt="Melts VIP's - Sabores Especiais" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="flex justify-between items-start gap-3 mb-1">
        <h3 class="serif text-xl font-bold">MELTS VIP'S</h3>
-       <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 20,00</span>
+       <span class="text-gold font-bold text-lg whitespace-nowrap">R$ 25,00</span>
       </div>
       <p class="text-[#C7B09E] text-xs leading-relaxed mb-4">Sabores especiais: Kindermelt, Marshmallow Melt e Caramelt com recheios irresistíveis.</p>
      </div>
@@ -272,7 +272,7 @@ body{
 /* ===== CONFIGURAÇÃO ===== */
 const WHATSAPP = "559881140354";
 const PRECO_BIG = 18;   // sabores do Bigmelt
-const PRECO_VIP = 20;   // sabores especiais (Melts VIP's)
+const PRECO_VIP = 25;   // sabores especiais (Melts VIP's)
 const PASTA_SABORES = 'cokkies';
 const SABORES = [
  {g:'Sabores do Bigmelt', id:'tradicional', img:'bigmelt.png',          nome:'Big Melt Tradicional', vip:false},
@@ -395,7 +395,7 @@ function renderPedido(){
 function abrir(tipo = 'bigmelt'){
  modo = tipo; focoAnterior = document.activeElement;
  const t = {
-  vip:     ["MELTS VIP'S · Sabores Especiais", "Sabores especiais da casa · R$ 20,00 cada"],
+  vip:     ["MELTS VIP'S · Sabores Especiais", "Sabores especiais da casa · R$ 25,00 cada"],
   bigmelt: ["BIGMELT · Escolha seus sabores", "BIGMELT (100g) · R$ 18,00 cada"],
   pedido:  ["Seu pedido", "Revise antes de enviar pelo WhatsApp"]
  }[tipo];
